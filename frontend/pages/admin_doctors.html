@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Bác Sĩ - Bệnh Viện</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Quản Lý Bác Sĩ</h1>
+        <div id="admin-notice" style="display: none; text-align: center; color: #ff4444; margin: 10px 0;">
+            Bạn không có quyền truy cập. Vui lòng đăng nhập với tài khoản admin.
+        </div>
+
+        <section id="views-section">
+            <h2>Số Lượng Lượt Xem Website: <span id="view-count">Đang tải...</span></h2>
+        </section>
+
+        <section id="doctor-form-section">
+            <h2>Thêm Bác Sĩ</h2>
+            <form id="doctor-form" enctype="multipart/form-data">
+                <label for="name">Tên Bác Sĩ:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="specialty">Chuyên Khoa:</label>
+                <input type="text" id="specialty" name="specialty" required>
+                <label for="experience">Kinh Nghiệm (năm):</label>
+                <input type="number" id="experience" name="experience" required>
+                <label for="image">Hình Ảnh:</label>
+                <input type="file" id="image" name="image" accept="image/jpeg,image/png">
+                <button type="submit">Thêm Bác Sĩ</button>
+            </form>
+        </section>
+
+        <section id="doctors-section">
+            <h2>Danh Sách Bác Sĩ</h2>
+            <div id="doctors-list"></div>
+        </section>
+    </main>
+
+    <button id="scroll-to-top" title="Quay lại đầu trang">↑</button>
+
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/admin_doctors.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load số lượng view
+            try {
+                const response = await fetch('/api/views', { credentials: 'include' });
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Số lượng view:', data.view_count);
+                    document.getElementById('view-count').textContent = data.view_count || 0;
+                } else {
+                    document.getElementById('view-count').textContent = 'Không thể tải số lượng view';
+                    console.error('Lỗi lấy số lượng view:', response.statusText);
+                }
+            } catch (error) {
+                document.getElementById('view-count').textContent = 'Lỗi tải số lượng view';
+                console.error('Lỗi lấy số lượng view:', error);
+            }
+        });
+    </script>
+</body>
+</html>

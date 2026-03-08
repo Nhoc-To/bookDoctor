@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Bệnh Viện</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Chào mừng đến với Bệnh Viện</h1>
+        <p>Đây là hệ thống quản lý bệnh viện.</p>
+
+        <div id="login-notice" style="display: none; text-align: center; color: #ff4444; margin: 10px 0;">
+            Chưa đăng nhập. Vui lòng <a href="login.html">đăng nhập</a> để sử dụng đầy đủ chức năng.
+        </div>
+
+        <section id="doctors-section">
+            <h2>Danh Sách Bác Sĩ</h2>
+            <div id="doctors-list"></div>
+        </section>
+
+        <section id="comments-section">
+            <h2>Đánh giá và Bình luận</h2>
+            <div id="comments-list"></div>
+        </section>
+    </main>
+
+    <button id="scroll-to-top" title="Quay lại đầu trang">↑</button>
+
+    <div id="welcome-popup" class="popup" style="display: none;">
+        <div class="popup-content">
+            <h2>Quảng Cáo Sản Phẩm</h2>
+            <p>Khám phá <strong>Máy Đo Huyết Áp Thông Minh</strong> - Giải pháp chăm sóc sức khỏe tại nhà!</p>
+            <p>Giá chỉ: <strong>1.500.000 VNĐ</strong></p>
+            <p>Liên hệ ngay: <strong>0123 456 789</strong></p>
+            <button id="close-popup">Đóng</button>
+        </div>
+    </div>
+
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/index.js"></script>
+</body>
+</html>

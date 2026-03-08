@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bình Luận - Bệnh Viện</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Đánh giá và Bình luận</h1>
+        <div id="login-notice" style="display: none; text-align: center; color: #ff4444; margin: 10px 0;">
+            Chưa đăng nhập. Vui lòng <a href="login.html">đăng nhập</a> để gửi bình luận.
+        </div>
+
+        <section id="submit-comment-section">
+            <h2>Gửi Bình Luận</h2>
+            <form id="submit-comment-form" style="display: none;">
+                <label for="content">Nội dung:</label>
+                <textarea id="content" name="content" rows="4" required></textarea>
+                <label for="rating">Xếp hạng:</label>
+                <select id="rating" name="rating">
+                    <option value="1">1 sao</option>
+                    <option value="2">2 sao</option>
+                    <option value="3">3 sao</option>
+                    <option value="4">4 sao</option>
+                    <option value="5">5 sao</option>
+                </select>
+                <button type="submit">Gửi Bình Luận</button>
+            </form>
+        </section>
+
+        <section id="comments-section">
+            <h2>Danh Sách Bình Luận</h2>
+            <div id="comments-list"></div>
+        </section>
+    </main>
+
+    <button id="scroll-to-top" title="Quay lại đầu trang">↑</button>
+
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/comments.js"></script>
+</body>
+</html>

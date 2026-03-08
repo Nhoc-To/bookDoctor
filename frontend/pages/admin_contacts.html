@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Liên Hệ - Bệnh Viện</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Quản Lý Liên Hệ</h1>
+        <div id="admin-notice" style="display: none; text-align: center; color: #ff4444; margin: 10px 0;">
+            Bạn không có quyền truy cập. Vui lòng đăng nhập với tài khoản admin.
+        </div>
+
+        <section id="views-section">
+            <h2>Số Lượng Lượt Xem Website: <span id="view-count">Đang tải...</span></h2>
+        </section>
+
+        <section id="contacts-section">
+            <h2>Danh Sách Liên Hệ</h2>
+            <div id="contacts-list"></div>
+        </section>
+    </main>
+
+    <button id="scroll-to-top" title="Quay lại đầu trang">↑</button>
+
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/admin_contacts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Load số lượng view
+            try {
+                const response = await fetch('/api/views', { credentials: 'include' });
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Số lượng view:', data.view_count);
+                    document.getElementById('view-count').textContent = data.view_count || 0;
+                } else {
+                    document.getElementById('view-count').textContent = 'Không thể tải số lượng view';
+                    console.error('Lỗi lấy số lượng view:', response.statusText);
+                }
+            } catch (error) {
+                document.getElementById('view-count').textContent = 'Lỗi tải số lượng view';
+                console.error('Lỗi lấy số lượng view:', error);
+            }
+        });
+    </script>
+</body>
+</html>

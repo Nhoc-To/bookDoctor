@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Lịch - Bệnh Viện</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <main>
+        <h1>Đặt Lịch Khám</h1>
+        <div id="login-notice" style="display: none; text-align: center; color: #ff4444; margin: 10px 0;">
+            Chưa đăng nhập. Vui lòng <a href="login.html">đăng nhập</a> để đặt lịch.
+        </div>
+
+        <section id="booking-form-section">
+            <h2>Đặt Lịch</h2>
+            <form id="submit-booking-form" style="display: none;">
+                <label for="doctor-id">Chọn Bác Sĩ:</label>
+                <select id="doctor-id" name="doctor-id">
+                    <option value="">-- Chọn Bác Sĩ --</option>
+                </select>
+                <label for="booking-date">Ngày Khám:</label>
+                <input type="date" id="booking-date" name="booking-date" required>
+                <label for="booking-time">Thời Gian:</label>
+                <select id="booking-time" name="booking-time">
+                    <option value="">-- Chọn Thời Gian --</option>
+                    <option value="08:00">08:00</option>
+                    <option value="10:00">10:00</option>
+                    <option value="14:00">14:00</option>
+                    <option value="16:00">16:00</option>
+                </select>
+                <button type="submit">Đặt Lịch</button>
+            </form>
+        </section>
+
+        <section id="bookings-section">
+            <h2>Danh Sách Lịch Đã Đặt</h2>
+            <div id="bookings-list"></div>
+        </section>
+    </main>
+
+    <button id="scroll-to-top" title="Quay lại đầu trang">↑</button>
+
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/booking.js"></script>
+</body>
+</html>
